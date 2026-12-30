@@ -152,6 +152,18 @@ python3 scripts/publish-release.py X.Y.Z notes.md \
    --android … --android-version A.B.C   # (facultatif, la branche android)
 ```
 
+**LA VERSION DES PAQUETS DES MODULES** : un paquet ne change de version QUE quand
+son contenu change (v2.35.1, la leçon du premier correctif). Une version de correctif qui
+ne touche à aucun module GARDE leurs paquets : `publish-release.py … --modules-depuis vX.Y.Z`
+(la release qui porte les paquets en vigueur) — RIEN ne remonte, le manifeste pointe vers
+les pièces déjà publiées là-bas, et le script VÉRIFIE chacune (présente, de même taille,
+même digest). Le fragment `modules-X.Y.Z.json` se lit au manifeste PUBLIÉ (ses adresses,
+tailles, sha256). Autrement le panneau dirait « mise à jour disponible » sur chaque module
+pour un contenu identique, et 126 Mo redescendraient pour rien. Quand un module CHANGE :
+`build-modules.js` à la version de l'application, paquets montés à la release comme les
+autres. Le banc, lui, bâtit toujours ses paquets à la version de l'application
+(`sonde-canal.sh`), et la sonde lit cette version à `package.json` — jamais en dur.
+
 Le script : crée la release `vX.Y.Z` (ou met à jour ses notes), monte les
 pièces (une pièce de même nom et de même taille n'est pas remontée), puis POSE
 LE MANIFESTE dans `stable`. Les notes reçoivent en bas le tableau des pièces
