@@ -57,7 +57,7 @@ ses modules — le protocole est décrit dans [CANAL.md](docs/CANAL.md).
 - coffre de mots de passe par session (AES-256-GCM, mot de passe maître, auto-verrouillage), export / import CSV ;
 - explorateur de fichiers (corbeille vraie, archives ZIP/TAR/TAR.GZ natifs, aperçu de tout fichier à rendu visuel) ;
 - onglets d'application (Windows) : une application externe (cmd, PowerShell, Anaconda…) dans un onglet ;
-- IA locale : llama.cpp (serveur local, catalogue de modèles texte/vision/code), stable-diffusion.cpp (images), le chat unifié ;
+- IA locale : llama.cpp (serveur local, catalogue de modèles texte/vision/code), l'agent de code OpenCode (édite, commande, itère dans un dossier de travail — en parlant au modèle local), stable-diffusion.cpp (images), le chat unifié ;
 - synthèse vocale (Piper hors-ligne), dictée (Windows natif ou Whisper), lecteur multimédia à la Winamp, LaTeX (Tectonic), terminal, visionneuse PDF / images, extensions Chrome par session ;
 - sonde matérielle, audit des pilotes, outils système, batterie de tests de performances (rapports comparables) ;
 - export / import de la configuration en un fichier `.zeta` chiffré.
